@@ -12,7 +12,7 @@ import org.apache.hadoop.mapreduce.Reducer;
 import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
 import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
 
-/** Adapted from the MaxTemperature example in the training guide, upper volume, section 13.5. */
+/** Compute the highest valid temperature for each year from fixed-width weather records. */
 public final class MaxTemperature {
     public static final class TemperatureMapper extends Mapper<LongWritable, Text, Text, IntWritable> {
         private static final int MISSING = 9999;
