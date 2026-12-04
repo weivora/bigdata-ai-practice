@@ -9,7 +9,7 @@
 | PySpark 成绩与年龄统计 | 从 CSV 读取指定类型的字段，用 Spark SQL 计算记录数、最高分、最低分和平均年龄，用 DataFrame 筛选高分记录，并用窗口函数取每组前两名 | [源码](spark/student-analysis/student_analysis.py) · [样例 CSV](spark/student-analysis/students.csv) · [实跑输出](spark/student-analysis/result.txt) |
 | Hadoop MapReduce 最高温度 | Mapper 从固定宽度文本提取年份、温度和质量码，跳过无效记录。Reducer 按年份计算最大值 | [Java 源码](hadoop/mapreduce/MaxTemperature.java) · [Maven 配置](hadoop/mapreduce/pom.xml) · [样例文本](hadoop/mapreduce/weather.txt) · [实跑输出](hadoop/mapreduce/result.tsv) |
 
-PySpark 案例参考下册的 Spark SQL 与开窗函数示例，改用构造的学生成绩数据。MapReduce 案例根据上册 §13.5 的 Java 示例改写，保留固定字段位置和温度质量校验，补充了无效行处理。两份样例数据均为构造数据。
+PySpark 案例使用构造的学生成绩数据演示统计查询和组内排名。MapReduce 案例按固定字段位置解析温度记录，包含质量校验和无效行处理。两份样例数据均为构造数据。
 
 ### 运行 PySpark
 
@@ -39,13 +39,13 @@ cat build-output/part-r-00000
 
 输出温度以 **0.1 °C** 为单位，2023、2024、2025 年分别为 26.8 °C、30.1 °C、−2.4 °C。仓库中的输出通过 Java 21 和 Hadoop 3.4.1 本地运行验证。实训中使用 HDFS 时，可把输入和输出替换为相应的 HDFS 路径。
 
-## 指导书中的运行截图
+## 案例演示
 
-下图取自《大数据与人工智能竞赛培训实验指导书》，保留原案例的运行结果。上文链接里的文本是本仓库用新样例数据实际跑出的结果。
+下方展示最高温度输出格式和手写数字识别的训练曲线。仓库内的实跑结果见上表中的结果文件。
 
-| 上册：MapReduce 最高温度案例的输出 | 下册：TensorFlow 手写数字识别 Loss 曲线 |
+| MapReduce 最高温度输出示例 | TensorFlow 手写数字识别损失曲线示例 |
 | --- | --- |
-| ![指导书中的最高温度输出](docs/evidence/guide-max-temperature.png) | ![指导书中的手写数字识别训练与验证损失](docs/evidence/guide-mnist-loss.png) |
+| ![最高温度输出示例](docs/evidence/guide-max-temperature.png) | ![手写数字识别训练与验证损失示例](docs/evidence/guide-mnist-loss.png) |
 
 ## 其他实训内容
 
