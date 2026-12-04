@@ -1,4 +1,4 @@
-"""Adapt the training guide's Spark SQL and window examples to synthetic student data."""
+"""Demonstrate Spark SQL statistics and window functions using synthetic student data."""
 
 import argparse
 from pathlib import Path
